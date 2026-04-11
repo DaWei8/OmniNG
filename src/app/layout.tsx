@@ -10,8 +10,8 @@ const urbanist = Urbanist({
 });
 
 export const metadata: Metadata = {
-  title: "OmniNG",
-  description: "OmniNG",
+  title: "OmniNG | Discover What's Happening Around You",
+  description: "OmniNG is your go-to platform for discovering events, activities, and experiences happening around you. From concerts and festivals to local meetups and workshops, OmniNG helps you find what's happening and connect with your community.",
 };
 export default function RootLayout({
   children,
