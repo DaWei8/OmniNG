@@ -41,3 +41,42 @@ export interface Official {
     manifesto?: OfficialManifesto;
     financials?: OfficialFinancials;
 }
+
+// News/Blog Types
+export interface NewsAuthor {
+    name: string;
+    role: string;
+}
+
+export interface NewsBlockItem {
+    id: string;
+    title: string;
+    body: string;
+}
+
+export interface NewsBlock {
+    id: string;
+    type: 'text' | 'cards' | 'feature-list' | 'grid';
+    content?: string; // for text blocks
+    title?: string; // for cards, feature-list, grid blocks
+    icon?: string; // for cards, feature-list blocks
+    items?: NewsBlockItem[]; // for cards, feature-list, grid blocks
+}
+
+export interface NewsItem {
+    id: string;
+    title: string;
+    summary: string;
+    content?: string; // legacy HTML content
+    category: string;
+    source?: string;
+    published_at: string;
+    image_url?: string;
+    read_time: string;
+    author: string | NewsAuthor;
+    created_at?: string;
+    blocks?: NewsBlock[]; // structured content blocks
+    tags?: string[];
+    heroText?: string;
+    footerText?: string;
+}

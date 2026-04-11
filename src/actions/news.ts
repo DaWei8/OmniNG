@@ -74,6 +74,26 @@ export async function getNewsByTitleOrId(identifier: string) {
 
         if (!item) return null;
 
+        // Parse author if it's a JSON string
+        let parsedAuthor = item.author || "Editor";
+        if (typeof item.author === 'string' && item.author.startsWith('{')) {
+            try {
+                parsedAuthor = JSON.parse(item.author);
+            } catch (e) {
+                // Keep as string if parsing fails
+            }
+        }
+
+        // Parse blocks if it's a JSON string
+        let parsedBlocks = item.blocks;
+        if (typeof item.blocks === 'string') {
+            try {
+                parsedBlocks = JSON.parse(item.blocks);
+            } catch (e) {
+                parsedBlocks = null;
+            }
+        }
+
         return {
             id: item.id,
             title: item.title,
@@ -81,10 +101,16 @@ export async function getNewsByTitleOrId(identifier: string) {
             category: item.category,
             source: item.source || "Whathappening",
             date: item.created_at ? new Date(item.created_at).toISOString().split('T')[0] : new Date().toISOString().split('T')[0],
+            published_at: item.published_at || item.created_at,
             imageUrl: item.image_url,
             readTime: item.read_time || "5 min read",
-            author: item.author || "Editor",
-            content: item.content
+            read_time: item.read_time || "5 min read",
+            author: parsedAuthor,
+            content: item.content,
+            blocks: parsedBlocks,
+            tags: item.tags || [],
+            heroText: item.heroText,
+            footerText: item.footerText
         };
 
     } catch (e) {
